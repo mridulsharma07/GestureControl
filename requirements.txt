@@ -1,0 +1,16 @@
+# Core cross-platform dependencies
+PySide6>=6.5.0
+opencv-contrib-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0,<2.0.0
+
+# Windows-only system audio & media key controls (used by system_controls.py)
+pycaw>=20230407; sys_platform == "win32"
+comtypes>=1.2.0; sys_platform == "win32"
+pyautogui>=0.9.54; sys_platform == "win32"
+
+# Platform notes:
+# - Linux: volume and media controls use system tools `pactl` (PulseAudio/PipeWire)
+#   and `playerctl`. On Ubuntu 24.04 (X11), PySide6 also requires the system package
+#   `libxcb-cursor0` (`sudo apt install libxcb-cursor0`).
+# - macOS: volume and media controls use built-in `osascript`.
